@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://vetmanroh-cloud.github.io/sitemap.xml
