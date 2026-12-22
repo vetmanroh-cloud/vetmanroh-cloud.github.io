@@ -5,8 +5,9 @@ function change(step){
  all('.slide').forEach((slide,i)=>slide.hidden=i!==index)
  one('#count').textContent='0'+(index+1)
  one('.line i').style.width=(index+1)*100/3+'%'
+ scheduleSlide()
 }
-all('.pager button').forEach((b,i)=>b.onclick=()=>change(i?1:-1))
+all('.pager button:not(#rotate)').forEach((b,i)=>b.onclick=()=>change(i?1:-1))
 let x,y
 one('.hero').ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY}
 one('.hero').ontouchend=e=>{let dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-y))change(dx<0?1:-1)}
@@ -55,3 +56,26 @@ all('video').forEach(v=>{
  new MutationObserver(sync).observe(d,{attributes:true,attributeFilter:['open']})
 })
 new IntersectionObserver(([e])=>one('.dock').classList.toggle('hide',e.isIntersecting),{rootMargin:'-64px 0px -68px 0px'}).observe(one('.storeRow .go'))
+
+const hero=one('.hero'),rotate=one('#rotate')
+let auto=!motion.matches, timer, inView=false, touching=false
+function scheduleSlide(){
+ clearTimeout(timer)
+ const label=auto?'자동 전환 정지':'자동 전환 시작'
+ rotate.title=label
+ rotate.setAttribute('aria-label',label)
+ rotate.textContent=auto?'Ⅱ':'▶'
+ hero.querySelector('[aria-live]').setAttribute('aria-live',auto?'off':'polite')
+ if(auto && inView && !touching && !document.hidden && !d.open && !hero.querySelector('.slide :focus-visible')){
+   timer=setTimeout(()=>change(1),7000)
+ }
+}
+rotate.onclick=()=>{auto=!auto;scheduleSlide()}
+motion.addEventListener('change',()=>{auto=!motion.matches;scheduleSlide()})
+new IntersectionObserver(([e])=>{inView=e.intersectionRatio>=.25;scheduleSlide()},{threshold:[0,.25]}).observe(hero)
+document.addEventListener('visibilitychange',scheduleSlide)
+new MutationObserver(scheduleSlide).observe(d,{attributes:true,attributeFilter:['open']})
+hero.addEventListener('focusin',scheduleSlide)
+hero.addEventListener('focusout',()=>queueMicrotask(scheduleSlide))
+for(const type of ['touchstart','touchend','touchcancel'])hero.addEventListener(type,()=>{touching=type==='touchstart';scheduleSlide()},{passive:true})
+scheduleSlide()
