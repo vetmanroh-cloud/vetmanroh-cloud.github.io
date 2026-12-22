@@ -28,3 +28,43 @@ dialog .bbtrial .bbbutton{width:100%;margin-top:12px}
 .bbshop .bbbutton{font-size:14px;padding:11px}
 }
 @media(max-width:800px){.bbtrial{display:block}.bbtrial .bbbutton{margin-top:14px;width:100%}.bbshop p{font-size:14px}.bbcost b{font-size:21px}.bbshop .bbfine{font-size:12px}}
+.choose{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:25px 0 10px}
+.choose a{display:grid;gap:7px;padding:clamp(17px,2.1vw,30px);border:1px solid #e8d8c6;background:#fcf8f2;border-radius:15px;color:#71301f;align-content:start}
+.choose a+a{background:#f2f7f3;color:#15543e;border-color:#d3e1d7}
+.choose a:hover,.choose a:focus-visible{border-color:currentColor}
+.choose span{font-weight:700;font-size:13px}
+.choose strong{font:700 clamp(18px,1.7vw,24px)/1.42 Batang,serif;color:#342c25}
+.choose em,.calc-link{font:700 14px/1.6 'Malgun Gothic',sans-serif;text-decoration:underline;text-underline-offset:4px}
+.calc-link{display:inline-block;color:#803722;margin:10px 0 14px}
+.lookup:not([hidden]),.ship:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:22px 0 13px;font-size:15px;color:#154f3d}
+.lookup label,.ship label{font-weight:700}
+.lookup select,.ship select{font:inherit;max-width:100%;border:1px solid #91aca2;background:white;color:#194438;padding:9px 12px;min-height:44px;border-radius:8px}
+.lookup select{min-width:145px}
+.formulas{width:100%;border-spacing:0;font-size:16px;letter-spacing:-.025em;text-align:left;line-height:1.9}
+.formulas th,.formulas td{border-bottom:1px solid #dfd9cb;padding:16px 20px}
+.formulas thead th{background:#184e40;color:white;padding-block:10px}
+.formulas thead th:first-child{width:23%;border-radius:10px 0 0 0}
+.formulas thead th+th{border-radius:0 10px 0 0}
+.formulas tbody th{background:#faf7ef}
+.formulas tbody th span{display:block;font-size:13px;color:#705f53;font-weight:400}
+.formulas td span{white-space:nowrap}
+.formulas .hit{background:#ffedb3;color:#4d3008;outline:2px solid #ffedb3;border-radius:3px;font-weight:bold}
+.formula-note,#myo-price #ship-note{font-size:14px;color:#605749}
+#myo-price h2{font-size:clamp(21px,2.1vw,28px);margin:0 0 12px}
+#products,#myo-price,#feeding,#three,[id^=formula-]{scroll-margin-top:18px}
+[id^=formula-]:target{background:#faf7ef;border-radius:12px;outline:6px solid #faf7ef}
+@media(max-width:760px){
+.choose{grid-template-columns:1fr;gap:10px}
+.choose a{gap:4px}
+.formulas th,.formulas td{padding:12px 9px;font-size:14px}
+.formulas thead th:first-child{width:34%}
+.formulas tbody th span{font-size:12px}
+.lookup output{width:100%}
+.ship:not([hidden]){gap:6px;font-size:14px}
+.ship select{padding:8px}
+#products .grid:has([id^=formula-]){gap:10px;grid-template-columns:1fr}
+#products .item[id^=formula-]{display:grid;grid-template-columns:28% 1fr;column-gap:12px;align-items:center;padding:14px 0}
+#products .item[id^=formula-] img{grid-row:1/4;height:112px}
+#products .item[id^=formula-] h3{margin:2px 0 8px;font-size:19px}
+#products .item[id^=formula-] a{font-size:13px;padding:10px 5px}
+}
