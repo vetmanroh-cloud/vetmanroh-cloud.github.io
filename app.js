@@ -29,6 +29,7 @@ const d=one('dialog')
 all('[data-id]').forEach(b=>b.onclick=()=>{
  const dogView=b.dataset.id==='0'
  one('#info').innerHTML='<h2 id="name">'+(dogView?'견진단':'묘진단')+'</h2><p>'+(dogView?'공진단에서 착안해 강아지용으로 만든 한방 영양환입니다. 세 가지 제품의 원료를 비교해 보세요.<br>1환 4g · 1환, 10환, 30환 구성':'공진단에서 착안해 고양이가 핥아 먹기 편한 츄르로 만들었습니다.<br>1포 12g · 한 팩 5포')+'</p>'+(dogView?dog:cat).map(([name,img,text,id])=>`<div class="row"><img src="${img}.webp" alt="${name} 포장"><div><h3>${name}</h3><p>${text}</p><a target="_blank" rel="noopener" href="https://smartstore.naver.com/banbogam/products/${id}">${name} 스토어에서 보기 ↗</a></div></div>`).join('')
+ one('#info').append(one(dogView?'#feeding .bbshop':'#myo-video .bbshop').cloneNode(true))
  d.showModal();d.scrollTop=0
 })
 one('.close').onclick=()=>d.close()
@@ -55,7 +56,12 @@ all('video').forEach(v=>{
  motion.addEventListener('change',()=>{stopped=motion.matches;sync()})
  new MutationObserver(sync).observe(d,{attributes:true,attributeFilter:['open']})
 })
-new IntersectionObserver(([e])=>one('.dock').classList.toggle('hide',e.isIntersecting),{rootMargin:'-64px 0px -68px 0px'}).observe(one('.storeRow .go'))
+const visibleOffers=new Set()
+const observeOffers=new IntersectionObserver(entries=>{
+ for(const e of entries) e.isIntersecting?visibleOffers.add(e.target):visibleOffers.delete(e.target)
+ one('.dock').classList.toggle('hide',visibleOffers.size>0)
+},{rootMargin:'-64px 0px -68px 0px'})
+all('.storeRow .go, .taste .bbshop').forEach(el=>observeOffers.observe(el))
 
 const hero=one('.hero'),rotate=one('#rotate')
 let auto=!motion.matches, timer, inView=false, touching=false

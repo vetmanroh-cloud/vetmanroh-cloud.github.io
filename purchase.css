@@ -1,0 +1,30 @@
+
+.bbshop{box-sizing:border-box;margin:24px auto 0;padding:clamp(18px,3vw,34px);background:#f8f5ef;border-radius:14px;color:#34271f;line-height:1.55;letter-spacing:-.035em;text-align:left;container-type:inline-size}
+.bbshop h3{font:700 clamp(19px,2vw,24px)/1.4 Batang,serif;margin:0;color:#47291e}
+.bbshop p{margin:7px 0 0;font:15px/1.6 "Malgun Gothic",sans-serif;color:#594e45}
+.bbshop a{text-decoration:none;transition:background .15s,border-color .15s}
+.bbshop a:focus-visible{outline:3px solid #0c7144;outline-offset:4px}
+.bbshop .bbbutton{display:inline-block;background:#11613e;color:white;padding:12px 18px;text-align:center;border-radius:8px;line-height:1.5;font-size:15px;font-weight:bold}
+.bbshop a.bbbutton:hover,.bbpack:hover .bbbutton{background:#09442c;color:white}
+.bbshop .bbfine{color:#685f57;font-size:13px;margin-top:14px}
+.bboptions{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.bbshop .bbpack{display:grid;text-align:center;border-radius:12px;background:white;padding:20px 14px 14px;gap:4px;border:1px solid #e5ddd1;color:#33271e;font-weight:400}
+.bbshop a.bbpack:hover{border-color:#11613e;color:#33271e}
+.bbqty{color:#863622;font-size:21px;font-weight:700}
+.bbpack strong,.bbcost b{font:bold 26px/1.4 "Malgun Gothic",sans-serif;letter-spacing:-.055em}
+.bbsub,.bbeach,.bbtrial span{font-size:14px;color:#62564d}
+.bbpack .bbbutton{margin-top:12px}
+.bbcost{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin:13px 0 0;font-size:15px}
+.bbtrial{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:20px}
+.bbtrial .bbfine{grid-column:1/-1;border-top:1px solid #e2d9cc;padding-top:12px}
+main>.bbshop{width:min(90%,1080px);margin:0 auto 42px}
+dialog .bbshop{padding:14px;margin-top:12px}
+dialog .bbtrial{display:block}
+dialog .bbtrial .bbbutton{width:100%;margin-top:12px}
+@container(max-width:740px){
+.bboptions{grid-template-columns:1fr;gap:10px;margin-top:14px}
+.bbshop .bbpack{grid-template-columns:1fr auto;grid-template-areas:"qty price" "sub sub" "each each" "button button";text-align:left;align-items:center;gap:2px;padding:14px}
+.bbqty{grid-area:qty;font-size:19px}.bbpack strong{grid-area:price;font-size:21px}.bbsub{grid-area:sub}.bbeach{grid-area:each}.bbpack .bbbutton{grid-area:button;margin-top:8px}
+.bbshop .bbbutton{font-size:14px;padding:11px}
+}
+@media(max-width:800px){.bbtrial{display:block}.bbtrial .bbbutton{margin-top:14px;width:100%}.bbshop p{font-size:14px}.bbcost b{font-size:21px}.bbshop .bbfine{font-size:12px}}
