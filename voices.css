@@ -64,3 +64,31 @@ header section a.bbreviewjump{background:transparent;color:#7d301f;padding:10px 
 @media(min-width:961px){.bbvoices .bbquotes.bbtrio{grid-template-columns:repeat(3,minmax(0,1fr))}.bbtrio .bbfoot{flex-direction:column;align-items:stretch;text-align:center}.bbvoices .bbtrio .bbvoice{padding:20px}}
 @media(min-width:761px) and (max-width:960px){.bbtrio .bbvoice:first-child{grid-column:1/-1}}
 @media(max-width:760px){body:has(#bbnotice:not([hidden])) .dock{display:none}#bbnotice{bottom:calc(12px + env(safe-area-inset-bottom));padding:15px 18px}#bbnotice h2{margin:4px 0}#bbnotice .bbpaths{margin-top:10px}#bbnotice .bbday{margin:4px auto -9px}#bbnotice p{line-height:1.5}}
+
+/* 연구소 공식 채널 */
+.bb-links{display:flex;gap:8px;align-items:center}
+.bb-links a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;white-space:nowrap;font:600 14px/1.2 "Pretendard","Malgun Gothic",sans-serif;letter-spacing:-.045em;text-decoration:none;padding:0 14px;border:1px solid #dbcec6;border-radius:24px;background:#fff;color:#442e28}
+.bb-links a:first-child svg{color:#ba3e65}
+.bb-links a:last-child{background:#185c46;border-color:#185c46;color:#fff}
+.bb-links a:first-child:hover{background:#fff2f5}
+.bb-links a:last-child:hover{background:#104331}
+.bb-links a:focus-visible{outline:3px solid #b86d34;outline-offset:2px}
+@media(min-width:761px) and (max-width:1230px){
+.wrap.bar{width:95%}
+.bar #nav{gap:12px;font-size:14px}
+.bar .brand{font-size:18px;gap:5px}
+.bb-links a{font-size:13px;padding:0 10px}
+}
+@media(min-width:761px) and (max-width:970px){
+.bar #nav{flex-wrap:wrap;justify-content:center;max-width:36%;gap:3px 14px;font-size:13px}
+}
+@media(max-width:760px){
+html{scroll-padding-top:112px}
+.wrap.bar,nav.bb-detail{display:flex;width:92%;height:auto;flex-wrap:wrap;gap:6px;padding:8px 0}
+.bar .brand,.bar #menu{height:36px}
+.bar #nav{top:100%}
+.bb-links{order:3;width:100%;justify-content:center}
+.bb-links a{flex:1;max-width:215px;min-height:42px;font-size:13px;padding:0 6px}
+nav.bb-detail>a{white-space:nowrap;font-size:13px;gap:4px}
+nav.bb-detail>a img{width:26px}
+}
