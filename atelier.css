@@ -33,8 +33,12 @@ body.atelier.home main .hero article.slide .copy p{color:#fff!important;opacity:
 .stage .still{position:absolute;inset:0;z-index:-1;background:url(daylight.webp) center/100% 100% no-repeat;--axis:69.5%}
 .stage .still>*{position:absolute;margin:0;padding:0;left:var(--axis);transform:translateX(-50%);bottom:22.8%;width:auto;max-width:none;height:62%;filter:drop-shadow(9px 6px 6px #412a142b);border-radius:0}
 .stage .still:before{content:"";position:absolute;left:var(--axis);top:76.5%;transform:translate(-40%,-50%);width:10%;height:1.7%;background:#4e341876;border-radius:50%;filter:blur(5px)}
-.gyeon .still:before{width:19%;height:3%;filter:blur(10px)}
-.stage .still .dose{height:auto;width:min(36vw,555px);bottom:17%}
+.gyeon .still:before{width:min(16vw,245px);height:3%;filter:blur(7px);background:#5430167a}
+/* Keep the original foil surface, showing only the sphere. */
+.stage .still .dose,.atelier .unit.gold:before{aspect-ratio:1;border-radius:50%;background:url(gyeon-single.png) 53.35% 21.26%/304.57% auto no-repeat}
+.stage .still .dose{height:auto;width:min(20vw,306px);bottom:23%;filter:drop-shadow(5px 9px 6px #59381830)}
+.atelier .unit.gold:before{width:54%}
+.atelier .units .unit.gold:before{width:58%}
 .stage .still .sachet-red{clip-path:inset(.25% 1% round 9% / 1.9%)}
 .stage .sachet{aspect-ratio:1;bottom:22%}
 .stage .sachet:before{content:"";display:block;width:100%;height:100%;background:url(pack.webp) -14.72% 76.17%/174.825% auto no-repeat;clip-path:polygon(35.2% 4.6%,35.7% 3.6%,36.6% 3.2%,49.6% 1.4%,50.6% 1.5%,51.1% 2.2%,64.7% 95.6%,64.3% 96.6%,63.5% 96.9%,50.5% 98.7%,49.5% 98.6%,49% 97.8%);transform:rotate(8.3deg)}
@@ -65,9 +69,9 @@ body.atelier :is(.bbvoices,.bbshop,.list) :is(.bbmark,.bbkicker,.bbeach,.calc-li
 .atelier .story h1{font-size:50px;margin:10px 0 0}
 .atelier .story h1 span{font-size:19px;margin-top:8px}
 .stage .still{order:-1;position:relative;inset:auto;width:100%;height:clamp(250px,75vw,420px);background-size:200% 100%;background-position:89% center;--axis:50%;mask-image:linear-gradient(transparent,black 14%,black 84%,transparent)}
-.stage .still .dose{width:min(70vw,360px)}
+.stage .still .dose{width:min(38vw,211px)}
 .stage .still:before{width:20%}
-.gyeon .still:before{width:36%}
+.gyeon .still:before{width:min(31vw,175px)}
 .atelier .story p{width:88%;margin:6px auto;font-size:15px}
 .atelier .story .jump-links{margin:14px auto 0;width:90%;justify-content:center;gap:5px 16px}
 .atelier.myo .story .jump-links{display:grid;grid-template-columns:1fr 1fr;max-width:315px}
