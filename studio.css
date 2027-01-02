@@ -16,3 +16,85 @@ nav.bb-detail{padding:17px 0}nav.bb-detail>a{color:#18181b}main>header{backgroun
 main .hero{height:clamp(568px,91svh,880px)}.hero .slide .photo{inset:0;width:100%;height:72%;mask-image:linear-gradient(black 65%,transparent);object-position:center 40%}.hero .slide:after{background:linear-gradient(#0004,transparent 22%,#05050822 35%,#101012cc 64%,#101012 89%)}.hero .s2 .photo{height:44%;top:10%;width:auto;left:46%;mask-image:none}.hero .copy{bottom:16%;width:87%}.hero .hero-name{font-size:55px;margin:8px 0 12px;gap:12px}.hero .hero-name span{font-size:11px;padding:2px 0}.hero .tag{font-size:13px}.hero .copy p{font-size:15px;margin-bottom:18px}.hero .btn,.hero .copy strong{padding:10px 17px;font-size:14px}.hero .pager{left:6%;gap:8px}.hero .pager .line{width:54px}.hero .pager button,.hero .pager #rotate,.hero .slide .film{width:35px;height:35px}.hero .pager,.hero .slide .film{bottom:5%}#products{padding-top:45px}#products h2{font-size:25px}.hero .copy p br{display:block}}
 @media(max-width:365px){.bar .brand img{display:none}.hero .pager .line{width:32px}.hero .copy p{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.hero .slide{animation:none}html{scroll-behavior:auto}}
+/* Product pages and shared editorial layout */
+body{--ink:#1d1d1f;--muted:#606066;--hair:#dedee2;--link:#06c;--red:var(--ink);--serif:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-family:var(--serif);color:var(--ink);word-break:keep-all}
+body :is(h1,h2,h3,.bbshop h3,.bbvoices h2,.bbvoices h3,.bbpack strong,.bbcost b){font-family:var(--serif);letter-spacing:-.055em}
+body :is(.bbvoices,.bbshop,.list,#questions,article) :is(h2,h3,strong,b),nav.bb-detail a,main .item h3{color:var(--ink)}
+body :is(.bbvoices,.bbshop,.list,#questions,article,main>header) :is(p,small,.bbkicker,.bbsub,.bbeach,.bbcaption,.bbmark,.bbfine,.bbblog span){color:var(--muted);font-family:var(--serif)}
+nav.bb-detail{padding:13px 0;flex-wrap:nowrap;border-bottom:1px solid var(--hair)}
+nav.bb-detail .bb-links{width:auto;gap:16px}
+nav.bb-detail .bb-links a,nav.bb-detail .bb-links a svg{padding:0;background:none;border:0;color:var(--ink);min-height:32px}
+nav.bb-detail>a:nth-child(2){margin-left:auto;margin-right:15px;font-weight:500}
+main>header{background:white}
+main>header section{display:flex;flex-direction:column;gap:0;text-align:center;padding:clamp(36px,4vw,74px) 0 16px}
+main>header section>div{display:contents}
+main>header section small{order:-3;font-size:15px;font-weight:500}
+main>header section h1{order:-2;font-size:clamp(50px,6vw,88px);line-height:1.12;margin:8px 0 0}
+main>header section h1 span{font-weight:500;letter-spacing:-.05em!important}
+main>header section img{order:-1;display:block;height:clamp(235px,36vh,440px);max-width:850px;margin:24px auto;object-fit:contain;filter:none}
+main>header section p{max-width:620px;margin:4px auto;font-size:clamp(16px,1.45vw,21px);line-height:1.65}
+main>header section p b{display:block;color:var(--ink);font-size:16px;margin:6px 0 15px}
+main>header section .jump-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 22px}
+main>header section .jump-links a{background:none;border:none;padding:9px 0;margin:0;color:var(--link);font-size:15px;font-weight:500}
+main>header section .jump-links a:first-child,body .item a,body .bbshop .bbbutton,body .bbvoices .bbaction,body .storeRow .go,body .dock .go{border:0;border-radius:100px;background:var(--ink);color:white;font-weight:500;padding:11px 21px;line-height:1.5;text-decoration:none}
+body :is(.bbshop .bbbutton,.bbvoices .bbaction,.item a):hover,body .bbshop .bbpack:hover .bbbutton{background:#39393c;color:white}
+body :is(.bbvoices a,.calc-link,#questions .source a,#faq>p a,footer a,.cliphead a,.choose a,.choose strong){color:var(--link)}
+body #products .card,body #products .card:hover,body .bbvoices .bbvoice,body .bbshop,body .bbshop a.bbpack,body #questions,body .lookup:not([hidden]),body .ship:not([hidden]),body #about,body .choose,body .choose a{background:none;border:0;box-shadow:none;border-radius:0;color:var(--ink)}
+body #products .card :is(small,span,em,h3),body .bbqty,body .bbtrial span,body .lookup select,body .ship select{color:var(--ink)}
+body .bbvoices .bbquotes,body .bbshop .bboptions{gap:clamp(20px,3vw,44px)}
+body .bbvoices .bbquotes .bbvoice,body .bbshop a.bbpack,body .item,body .bbvoices .bbsources,body .bbtrial .bbfine,body .bb-detail~footer,body #feeding:is(article){border-top:1px solid var(--hair);padding:25px 0}
+body .bbshop a.bbpack{gap:6px}
+body .bbshop a.bbpack:hover{border-color:var(--ink)}
+body .bbshop .bbpack .bbbutton{justify-self:center}
+body .bbshop,body .lookup:not([hidden]),body .ship:not([hidden]),body #questions{padding-inline:0}
+body .lookup select,body .ship select{background:white;border:1px solid #bbb;border-radius:12px}
+body .formulas :is(th,td){border-color:var(--hair);background:white;color:var(--ink)}
+body .formulas thead th{border-bottom:1px solid var(--ink);border-radius:0}
+body .formulas tbody th span{color:var(--muted)}
+body .formulas .hit,body [id^=formula-]:target{background:#f5f5f7;box-shadow:none}
+body #products.list,body main>.bbvoices,body #questions,body main>#myo-price,body #feeding:is(article){margin-block:clamp(56px,7vw,115px);padding-block:0}
+body #feeding:is(article){padding-top:55px}
+body #products.list h2,body #questions>h2,body #myo-price>h2,body .bbvoices h2{font-size:clamp(28px,3.3vw,48px);line-height:1.25;margin:0 0 28px}
+body #questions>div{border-color:var(--hair)}
+body .hero .btn,body .hero .copy strong{border-radius:99px}
+body .hero .hero-name span{color:#fff}
+body #about small,body #products .card small{color:var(--muted)}
+body #about{border-top:1px solid var(--hair)}
+body footer:not(:has(.wrap)){border-color:var(--hair)}
+@media(max-width:760px){
+ nav.bb-detail .bb-links{gap:10px}
+ nav.bb-detail .bb-links a{font-size:0;gap:0;width:27px;flex:auto}
+ nav.bb-detail>a:nth-child(2){margin-right:4px}
+ main>header section img{height:clamp(180px,55vw,300px);margin:20px auto}
+ main>header section p{max-width:35em;font-size:15px}
+ main>header section .jump-links{gap:5px 14px}
+ main>header section .jump-links a{font-size:14px}
+ main>header section .jump-links a:first-child{padding:9px 14px}
+ body .bbshop .bbpack .bbbutton{justify-self:stretch}
+ body .bbshop .bboptions,body .bbvoices .bbquotes{gap:0}
+ body .bbshop a.bbpack{padding:20px 0}
+ body #products .grid .item a{white-space:normal}
+}
+body .bbvoices .bbvoice.cat{background:none;border-color:var(--hair)}
+body .bbvoices .cat .bbmark{color:var(--muted)}
+body main>header section .jump-links a{text-decoration:none}
+body main>header section .jump-links a:hover{text-decoration:underline}
+body #products .card:not([hidden]){display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-end;gap:24px;padding:0 0 24px;text-align:center;min-width:0}
+body #products .card img{position:static;width:100%;height:clamp(175px,19vw,290px);object-fit:contain;mask-image:none;filter:none;box-shadow:none;mix-blend-mode:normal;transform:none}
+body #products .card h3{margin:3px 0;font-size:clamp(28px,2.8vw,40px)}
+body #products .card b,body #products .card em{margin:10px auto 0;border:none;color:var(--link)}
+body #products .card em{color:var(--muted)}
+body #products .card[hidden]{display:none}
+body .hero .s2{background:radial-gradient(ellipse at 72% 35%,#414143,#141416 75%)}
+body main>header section img{height:clamp(290px,40vh,500px)}
+@media(max-width:760px){
+ body main>header section img{height:clamp(215px,65vw,340px)}
+ body #products .card:not([hidden]){gap:14px;padding:26px 0;border-top:1px solid var(--hair)}
+ body #products .card img{height:205px}
+ body main>header section .jump-links:has(a:nth-child(4)){display:grid;grid-template-columns:repeat(2,1fr);gap:6px 20px}
+}
+@media(max-width:355px){
+ nav.bb-detail>a:nth-child(2){font-size:11px;margin-right:0}
+ nav.bb-detail .bb-links{gap:2px}
+ nav.bb-detail>a img{width:20px}
+}
