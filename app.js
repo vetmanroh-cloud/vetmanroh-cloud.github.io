@@ -29,6 +29,11 @@ const d=one('dialog')
 all('[data-id]').forEach(b=>b.onclick=()=>{
  const dogView=b.dataset.id==='0'
  one('#info').innerHTML='<h2 id="name">'+(dogView?'견진단':'묘진단')+'</h2><p>'+(dogView?'공진단에서 착안해 강아지용으로 만든 한방 영양환입니다. 세 가지 제품의 원료를 비교해 보세요.<br>1환 4g · 1환, 10환, 30환 구성':'공진단에서 착안해 고양이가 핥아 먹기 편한 츄르로 만들었습니다.<br>1포 12g · 한 팩 5포')+'</p>'+(dogView?dog:cat).map(([name,img,text,id])=>`<div class="row"><img src="${img}.webp" alt="${name} 포장"><div><h3>${name}</h3><p>${text}</p><a target="_blank" rel="noopener" href="https://smartstore.naver.com/banbogam/products/${id}">${name} 스토어에서 보기 ↗</a></div></div>`).join('')
+ const compare=document.createElement('a')
+ compare.href=dogView?'gyeonjindan.html#products':'myojindan.html#myo-price'
+ compare.textContent=dogView?'견진단 3종 원료 비교하기 →':'묘진단 5포·10포·30포 가격 비교하기 →'
+ compare.style.cssText='display:inline-block;padding:12px 0;text-decoration:underline;font-weight:700'
+ one('#info').querySelector('p').after(compare)
  one('#info').append(one(dogView?'#feeding .bbshop':'#myo-video .bbshop').cloneNode(true))
  d.showModal();d.scrollTop=0
 })
