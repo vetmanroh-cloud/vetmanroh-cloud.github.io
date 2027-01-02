@@ -5,9 +5,9 @@
 .units .unit{width:clamp(68px,9vw,106px)}
 .unit{display:grid;place-items:center;aspect-ratio:1;pointer-events:none;filter:drop-shadow(2px 6px 5px #18140d26);transition:transform .35s ease}
 .unit:before{content:"";display:block;width:100%;aspect-ratio:1}
-.unit.gold:before{width:69%;border-radius:50%;background:url(gold.webp) 48.8% 25.5%/649.35% auto no-repeat;box-shadow:inset -4px -5px 10px #57340338}
-.unit.myo:before{background:url(pack.webp) 14.72% 76.17%/174.825% auto no-repeat;clip-path:polygon(35.2% 4.6%,35.7% 3.6%,36.6% 3.2%,49.6% 1.4%,50.6% 1.5%,51.1% 2.2%,64.7% 95.6%,64.3% 96.6%,63.5% 96.9%,50.5% 98.7%,49.5% 98.6%,49% 97.8%);transform:rotate(-17deg)}
-.unit.sam:before{width:18.8%;aspect-ratio:350/1771;background:url(stick.webp) center/contain no-repeat;clip-path:inset(.25% 1% round 9% / 1.9%);transform:rotate(-25deg)}
+.unit.gold:before{background:url(gyeon-single.png) center/contain no-repeat}
+.unit.myo:before{background:url(pack.webp) -14.72% 76.17%/174.825% auto no-repeat;clip-path:polygon(35.2% 4.6%,35.7% 3.6%,36.6% 3.2%,49.6% 1.4%,50.6% 1.5%,51.1% 2.2%,64.7% 95.6%,64.3% 96.6%,63.5% 96.9%,50.5% 98.7%,49.5% 98.6%,49% 97.8%);transform:rotate(8.3deg)}
+.unit.sam:before{width:18.8%;aspect-ratio:350/1771;background:url(stick.webp) center/contain no-repeat;clip-path:inset(.25% 1% round 9% / 1.9%)}
 body #products .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 body #products .grid .card:not([hidden]){position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0;min-height:0;aspect-ratio:4/5;width:100%;background:#f5f5f7;border:none;border-radius:26px;text-align:left;padding:clamp(21px,2.4vw,34px);text-decoration:none;color:#1d1d1f;overflow:hidden;cursor:pointer;transition:background .25s}
 body #products .grid .card h3{margin:0 0 6px;font:700 clamp(26px,2.45vw,36px)/1.15 var(--serif);letter-spacing:-.06em}
